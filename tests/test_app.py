@@ -35,7 +35,10 @@ def test_navigation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         app.radio[0].set_value(page).run()
         assert not app.exception
         assert app.title[0].value == page
-        assert "à venir" in app.info[0].value
+        if page not in ("Mes projets", "Importation"):
+            assert "à venir" in app.info[0].value
+        else:
+            assert not app.error
     app.radio[0].set_value("Tableau de bord").run()
     assert len(app.metric) == 4
 
