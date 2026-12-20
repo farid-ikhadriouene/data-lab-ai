@@ -5,6 +5,7 @@ import streamlit as st
 from datalab.config import UserError, storage_root
 from datalab.services.dashboard import indicators
 from datalab.storage.catalog import datasets, projects
+from datalab.ui.exploration import exploration_page
 from datalab.ui.workspace import import_page, project_page
 
 PAGES = {
@@ -69,7 +70,7 @@ def render() -> None:
     )
     with st.sidebar:
         st.header(":material/science: DATA-LAB AI")
-        st.caption("ATELIER DATA SCIENCE  /  0.2.0")
+        st.caption("ATELIER DATA SCIENCE  /  0.3.0")
         page = st.radio("Navigation", list(PAGES))
         st.divider()
         st.caption("Modes à venir")
@@ -87,6 +88,8 @@ def render() -> None:
             project_page(storage_root())
         elif page == "Importation":
             import_page(storage_root())
+        elif page == "Exploration":
+            exploration_page(storage_root())
         else:
             st.info("Module à venir", icon=":material/schedule:")
     except MemoryError:
