@@ -1,6 +1,12 @@
 # Historique
 
-## 0.2.0 · DS-003 en revue
+## 0.3.0 · DS-004 en revue
+
+- Exploration par projet et jeu, recherche et aperçu par colonnes.
+- Manquants, doublons, distributions, IQR, Pearson et cible facultative.
+- Lecture Parquet bornée avec avertissement sur les résultats partiels.
+
+## 0.2.0 · DS-003 validée
 
 - Projets persistants, recherche, modification, archivage et restauration.
 - Import CSV, Excel, Parquet et XPT avec aperçu et confirmation.
