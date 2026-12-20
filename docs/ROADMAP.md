@@ -3,7 +3,7 @@
 La conformité intégrale au dossier original DS-001 reste à vérifier.
 Les étapes ci-dessous reprennent les orientations confirmées.
 
-## DS-002 · Socle en revue
+## DS-002 · Socle intégré à `main`
 
 Application locale modulaire en français, Python 3.12, uv, Streamlit séparé
 des services et SQLite pour les métadonnées. Navigation et emplacements

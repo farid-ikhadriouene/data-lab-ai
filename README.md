@@ -33,7 +33,7 @@ Plateforme modulaire de Data Science et de Machine Learning.
 ## État du projet
 
 - DS-001 : conception livrée.
-- DS-002 : socle 0.1.0 en revue.
+- DS-002 : socle 0.1.0 intégré à `main`.
 
 ## Sécurité
 
