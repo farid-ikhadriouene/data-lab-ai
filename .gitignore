@@ -31,3 +31,13 @@ secrets.toml
 *.key
 *credentials*.json
 *api_key*
+*.[xX][lL][sS]
+*.[xX][lL][sS][xX]
+*.[cC][sS][vV]
+*.[pP][aA][rR][qQ][uU][eE][tT]
+*.[xX][pP][tT]
+*.part
+*.bak
+*.h5
+*.safetensors
+*.pfx

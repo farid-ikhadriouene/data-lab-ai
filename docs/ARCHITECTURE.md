@@ -1,4 +1,4 @@
-# Architecture 0.1.0
+# Architecture 0.2.0
 
 Les orientations DS-001 ont été confirmées par le responsable du projet.
 La conformité intégrale au dossier original DS-001 reste à vérifier.
@@ -13,12 +13,36 @@ le dossier local. Le service dashboard appelle storage/catalog, seul accès SQL.
 Une erreur produit un message utilisateur et un journal limité au type d’erreur.
 Aucun service payant requis. La collecte de statistiques Streamlit est désactivée.
 
-À chaque affichage du tableau de bord, le catalogue crée si nécessaire les
-tables projects, datasets, experiments et models avec identifiant, nom et date
-UTC. Une transaction couvre les quatre comptages. La connexion est ensuite
-fermée. SQLite reste réservé aux métadonnées. Prévoir des migrations versionnées
-avant d’ajouter relations et contraintes. Usage local individuel, sans
-authentification ni chiffrement intégré. Limiter l’accès au dossier par les droits système.
+## Catalogue et fichiers
+
+Le premier accès ouvre une transaction SQLite BEGIN IMMEDIATE. Le schéma
+DS-002 (user_version 0) passe à 1 par création des tables absentes et ajout
+de colonnes, sans remplacement de table. Les projets conservent leurs identifiants
+et dates UTC. Le statut initial est actif, la dernière modification reprend
+la création, la description et l’objectif sont vides. Les anciens datasets
+restent comptés avec project_id NULL. Aucune association arbitraire.
+Les expériences et modèles restent inchangés. Une version supérieure est refusée.
+
+Le catalogue contrôle les noms sous verrou et impose une clé étrangère projet
+et un index unique (project_id, sha256). Les métadonnées comprennent aussi
+nom de source, format, octets, dimensions, schéma JSON avec labels et valeurs
+manquantes, options JSON et chemin relatif du Parquet. created_at date l’import.
+Les quatre comptages partagent une transaction. Le tableau de bord ne charge
+aucun fichier utilisateur.
+
+Le module ui/workspace appelle services/projects et services/imports.
+validation filtre les noms et tailles, readers interprète les octets,
+storage/files écrit dans datasets/<id projet>/<UUID du jeu>/ les fichiers
+source.<extension> et data.parquet. Le chemin relie cet UUID à la clé entière
+du catalogue. Le nom fourni ne sert jamais de chemin. La transaction est
+validée après les deux écritures. En cas d’exception, SQLite annule la ligne
+et le service retire uniquement le répertoire neuf de la tentative.
+Une interruption brutale ou un échec du nettoyage peut laisser des fichiers
+orphelins. Comparer les chemins au catalogue sur une sauvegarde avant toute
+intervention manuelle. Aucune purge au démarrage.
+
+Usage individuel sans authentification ni chiffrement intégré. Protéger le
+dossier par les droits système. La sélection active est propre à la session.
 
 ## Décisions pour les modules futurs
 

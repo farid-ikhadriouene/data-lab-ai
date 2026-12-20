@@ -1,7 +1,11 @@
+import logging
+
 import streamlit as st
 
-from datalab.config import storage_root
+from datalab.config import UserError, storage_root
 from datalab.services.dashboard import indicators
+from datalab.storage.catalog import datasets, projects
+from datalab.ui.workspace import import_page, project_page
 
 PAGES = {
     "Tableau de bord": "Vue d’ensemble de votre espace local",
@@ -45,7 +49,18 @@ def dashboard() -> None:
             st.caption(
                 "Les indicateurs se mettront à jour dès l’enregistrement de vos premières métadonnées."
             )
-        st.markdown("**À venir** · Création de projets et importation de données")
+    for col, title, rows in zip(
+        st.columns(2),
+        ("Projets récents", "Jeux de données récents"),
+        (projects(storage_root())[:5], datasets(storage_root())),
+        strict=True,
+    ):
+        col.subheader(title)
+        for row in rows:
+            col.text(f"{row['name']} · {row['created_at']} UTC")
+        if not rows:
+            col.caption("Aucun enregistrement.")
+    st.caption("Expériences et modèles · à venir")
 
 
 def render() -> None:
@@ -54,7 +69,7 @@ def render() -> None:
     )
     with st.sidebar:
         st.header(":material/science: DATA-LAB AI")
-        st.caption("ATELIER DATA SCIENCE  /  0.1.0")
+        st.caption("ATELIER DATA SCIENCE  /  0.2.0")
         page = st.radio("Navigation", list(PAGES))
         st.divider()
         st.caption("Modes à venir")
@@ -63,7 +78,25 @@ def render() -> None:
         )
     st.title(page)
     st.caption(PAGES[page])
-    if page == "Tableau de bord":
-        dashboard()
-    else:
-        st.info("Module à venir", icon=":material/schedule:")
+    if "notice" in st.session_state:
+        st.success(st.session_state.pop("notice"))
+    try:
+        if page == "Tableau de bord":
+            dashboard()
+        elif page == "Mes projets":
+            project_page(storage_root())
+        elif page == "Importation":
+            import_page(storage_root())
+        else:
+            st.info("Module à venir", icon=":material/schedule:")
+    except MemoryError:
+        st.error("Mémoire insuffisante. Réduisez le volume du fichier.")
+    except Exception as exc:  # noqa: BLE001
+        logging.getLogger(__name__).error(
+            "Opération impossible (%s)", type(exc).__name__
+        )
+        st.error(
+            str(exc)
+            if isinstance(exc, UserError)
+            else "Opération impossible. Vérifiez le format des données, l’espace libre et les droits du dossier local."
+        )

@@ -10,11 +10,11 @@ des services et SQLite pour les métadonnées. Navigation et emplacements
 guidé et expert. Pytest et Ruff dans GitHub Actions sous Windows et Linux.
 Exclure les données sensibles de GitHub et obtenir un accord humain avant fusion.
 
-## DS-003 · Proposition à valider
+## DS-003 · 0.2.0 en revue
 
-Définir le cycle de vie des projets et les contrats d’import CSV, Excel,
-Parquet et XPT. Prévoir Parquet local, validation de schéma, aperçu limité
-et essais de mémoire sur des tables synthétiques de 300 colonnes et plus.
+Gestion des projets, archivage réversible et imports locaux avec confirmation.
+Aperçus et profils par variable, catalogue migré, source originale et Parquet.
+Test de restitution d’un CSV synthétique de 1 000 lignes et 320 colonnes.
 
 ## Étapes ultérieures
 

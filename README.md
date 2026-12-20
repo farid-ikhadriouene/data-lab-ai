@@ -34,13 +34,14 @@ Plateforme modulaire de Data Science et de Machine Learning.
 
 - DS-001 : conception livrée.
 - DS-002 : socle 0.1.0 intégré à `main`.
+- DS-003 · projets et importation 0.2.0 en revue.
 
 ## Sécurité
 
 Aucune donnée sensible ni aucun secret dans GitHub.
 Toute fusion de code nécessite une validation humaine.
 
-## Démarrage de la version 0.1.0
+## Démarrage de la version 0.2.0
 
 Avec uv et Python 3.12, depuis la racine sous Windows ou Linux, exécuter
 
@@ -49,11 +50,14 @@ uv sync --locked
 uv run --locked streamlit run app.py --server.address=127.0.0.1
 ```
 
-Le tableau de bord compte les métadonnées SQLite locales. Les dix autres
-pages et les deux modes présentent les fonctions prévues. Les outils
-d’analyse cités plus haut font partie de la cible à terme.
+Créez un projet, vérifiez un aperçu CSV, Excel, Parquet ou SAS Transport,
+puis confirmez l’import local. Le tableau de bord reflète le catalogue SQLite.
+Les huit autres modules et les modes guidé et expert restent à venir.
+Sauvegardez le dossier local avant la première ouverture de cette version.
 
-![Tableau de bord avec catalogue vide](docs/dashboard.png)
+[Guide utilisateur](docs/USER_GUIDE.md) · [Formats et limites](docs/DATA_IMPORT.md)
+
+![Tableau de bord avec données synthétiques](docs/dashboard.png)
 
 [Installation et tests](docs/INSTALLATION.md) · [Architecture](docs/ARCHITECTURE.md) ·
 [Feuille de route](docs/ROADMAP.md) · [Historique](docs/CHANGELOG.md)
