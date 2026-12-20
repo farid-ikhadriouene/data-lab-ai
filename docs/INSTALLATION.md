@@ -1,7 +1,7 @@
 # Installation locale
 
 Utiliser Git et uv 0.13.9. Ouvrir un nouveau terminal après installation de uv.
-Depuis la racine de la branche DS-002, exécuter les commandes suivantes.
+Depuis la racine de la branche DS-003, exécuter les commandes suivantes.
 
 ## Windows PowerShell
 
@@ -44,3 +44,24 @@ models, experiments et reports. Pour déplacer le stockage, définir DATALAB_HOM
 vers un dossier privé accessible en écriture hors du dépôt avant le lancement.
 Sauvegarder ce dossier application arrêtée. Les tests utilisent des répertoires
 temporaires isolés. Ne jamais ajouter de données ou de secrets à Git.
+
+## Mise à jour depuis 0.1.0
+
+Arrêter Streamlit. Copier intégralement local/ ou DATALAB_HOME dans un dossier
+privé de sauvegarde hors dépôt. Avec un arbre Git propre, utiliser PowerShell
+ou Bash dans le dépôt pour tester la branche en revue.
+
+```sh
+git fetch origin
+git switch feat/ds-003-projets-importation
+git pull --ff-only origin feat/ds-003-projets-importation
+uv sync --locked
+uv pip check
+uv run --locked streamlit run app.py --server.address=127.0.0.1
+```
+
+Le premier accès migre le catalogue automatiquement. Vérifier les compteurs
+et les projets. Pour revenir en arrière, arrêter le serveur, conserver
+séparément le dossier migré, puis utiliser v0.1.0 avec une copie de la
+sauvegarde initiale. Voir [architecture](ARCHITECTURE.md) et
+[limites configurables](DATA_IMPORT.md).
