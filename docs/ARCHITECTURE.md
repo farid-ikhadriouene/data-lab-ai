@@ -1,4 +1,4 @@
-# Architecture 0.2.0
+# Architecture 0.3.0
 
 Les orientations DS-001 ont été confirmées par le responsable du projet.
 La conformité intégrale au dossier original DS-001 reste à vérifier.
@@ -46,7 +46,7 @@ dossier par les droits système. La sélection active est propre à la session.
 
 ## Décisions pour les modules futurs
 
-Les paquets exploration, preprocessing, features, ml, evaluation, predictions
+Les paquets preprocessing, features, ml, evaluation, predictions
 et reporting réservent les responsabilités métier. Les entrées prioritaires
 sont CSV, Excel, Parquet et XPT. Conserver les données en Parquet local.
 Pour 300 variables ou davantage, projeter les colonnes utiles et limiter les
@@ -59,3 +59,17 @@ dépendances pour reproduire une expérience. Ces garanties seront à tester
 lors du développement des modules. Aucune donnée sensible dans GitHub.
 Pytest et Ruff sont exécutés par GitHub Actions sur les deux systèmes.
 Toute fusion exige une validation humaine.
+
+## Exploration en lecture seule
+
+ui/exploration liste les projets et les jeux via le catalogue SQLite. Le profil
+des manquants reprend schema_json. storage/exploration vérifie le chemin relatif
+DS-003, son projet et sa résolution locale avant ouverture du Parquet avec PyArrow.
+Un gestionnaire de contexte ferme le fichier à chaque exécution. Aucun cache
+partagé, aucune écriture de données, aucune migration supplémentaire.
+
+Le premier lot projeté limite le coût des interactions. Seule la comparaison
+des lignes demande toutes les colonnes. Le plafond en cellules ne garantit pas
+un plafond en octets, notamment pour les textes longs. exploration/profile
+regroupe les calculs pandas indépendants de Streamlit. Les graphiques utilisent
+Vega-Lite intégré à Streamlit. Aucune nouvelle dépendance.

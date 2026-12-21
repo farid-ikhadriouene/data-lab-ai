@@ -32,14 +32,14 @@ def test_navigation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     assert [metric.value for metric in app.metric] == ["0"] * 4
     assert len(PAGES) == 11
     for page in list(PAGES)[1:]:
-        app.radio[0].set_value(page).run()
+        app.sidebar.radio[0].set_value(page).run()
         assert not app.exception
         assert app.title[0].value == page
-        if page not in ("Mes projets", "Importation"):
+        if page not in ("Mes projets", "Importation", "Exploration"):
             assert "à venir" in app.info[0].value
         else:
             assert not app.error
-    app.radio[0].set_value("Tableau de bord").run()
+    app.sidebar.radio[0].set_value("Tableau de bord").run()
     assert len(app.metric) == 4
 
 
